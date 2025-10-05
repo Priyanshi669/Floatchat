@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>🌊 FloatChat VR – NASA Ocean Data Explorer</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- CesiumJS -->
+  <link href="https://unpkg.com/cesium@1.119.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <script src="https://unpkg.com/cesium@1.119.0/Build/Cesium/Cesium.js"></script>
+
+  <!-- Plotly -->  
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+  <!-- A-Frame VR -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+  <!-- Link your CSS file -->
+  <link rel="stylesheet" href="style.css" />
+  <div id="videoContainer" style="margin-top: 20px; text-align: center;"></div>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="logo-row">
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden>
+          <circle cx="12" cy="12" r="10" fill="#0077be"/>
+          <path d="M4 12c4-6 8 2 12 0" stroke="#fff" stroke-width="1.2" fill="none"/>
+        </svg>
+        <span class="title">FloatChat VR</span>
+      </div>
+      <div class="header-right">
+        <img src="ARGO.png" alt="ARGO_Marine" id="ARGO_MarineLogo" />
+        <div class="argo-logo-text">ARGO_Marine</div>
+      </div>
+    </div>
+    <div class="subtitle">AI + Ocean Data — interactive exploration of Sea Surface Temperature (SST) in VR</div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="section">
+        <h3>Controls & Filters</h3>
+
+        <label>Region</label>
+        <select id="regionSelect" class="control">
+          <option value="global">Global</option>
+          <option value="indian">Indian Ocean</option>
+          <option value="pacific">Pacific</option>
+          <option value="atlantic">Atlantic</option>
+        </select>
+
+        <label>Max Temperature (°C)</label>
+        <input id="tempRange" type="range" min="-2" max="35" step="0.1" value="35">
+        <div class="small-row"><span id="tempValue">35</span> °C</div>
+
+        <label>Month</label>
+        <input id="monthSlider" type="range" min="1" max="12" value="1">
+        <div class="small-row">
+          <button id="playBtn">▶ Play</button>
+          <span id="monthLabel">Month: 1</span>
+        </div>
+
+        <div class="sidebar-buttons">
+          <button id="argoBtn" class="icon-btn">⛵ ARGO</button>
+          <button id="alertsBtn" class="icon-btn alert">⚠ Alerts</button>
+          <button id="trendsBtn" class="icon-btn">📈 Trends</button>
+        </div>
+      </div>
+
+      <div class="section small">
+        <h4>About</h4>
+        <p>FloatChat VR visualizes SST with an AI chat assistant and region/time filters. View answers in VR!</p>
+         <h4>🌪 Hurricane Animation</h4>
+        <video id="hurricaneVideo" autoplay muted loop>
+          <source src="video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="cesiumContainer" class="cesium-map"></div>
+
+      <div class="below-row">
+        <div class="left-column">
+          <div id="trendChart" class="chart"></div>
+          <div id="histChart" class="chart"></div>
+        </div>
+
+        <div class="right-column">
+          <div class="chatbox">
+            <h4>💬 Chatbot</h4>
+            <div id="chatOutput" class="chat-output"></div>
+            <div class="chat-input-row">
+              <input id="chatInput" placeholder="Ask (e.g., 'warm waters near India')" />
+              <button id="chatSend">Send</button>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">Avg: <span id="avgSST">-</span> °C</div>
+            <div class="metric">Max: <span id="maxSST">-</span> °C</div>
+            <div class="metric">Min: <span id="minSST">-</span> °C</div>
+            <div class="metric">Count: <span id="countSST">-</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>FloatChat VR — uses sample SST data. Backend required for real OpenAI usage.</div>
+  </footer>
+
+  <!-- VR Scene -->
+  <a-scene id="vrScene" embedded vr-mode-ui="enabled: true" style="height: 400px; width: 100%;">
+    <a-entity id="camera" camera look-controls position="0 1.6 5"></a-entity>
+    <!-- Chatbot VR Text -->
+    <a-entity id="chatVR" position="0 2 -3" text="value: Waiting for input...; color: orange; align: center; width: 4"></a-entity>
+    <a-sky color="#001f3f"></a-sky>
+  </a-scene>
+
+  <!-- Link your JS file -->
+  <script src="script.js"></script>
+</body>
+</html>
